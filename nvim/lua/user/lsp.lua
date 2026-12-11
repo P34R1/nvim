@@ -20,4 +20,21 @@ function M.make_client_capabilities()
   return capabilities
 end
 
+---@param bufnr integer?
+function M.setup_biome(bufnr)
+  if vim.fn.executable('biome') ~= 1 then
+    return
+  end
+
+  bufnr = bufnr or vim.api.nvim_get_current_buf()
+  local root_dir = vim.fs.root(bufnr, { 'biome.json', 'biome.jsonc', '.git' }) or vim.fn.getcwd()
+
+  vim.lsp.start({
+    name = 'biome',
+    cmd = { 'biome', 'lsp-proxy' },
+    root_dir = root_dir,
+    capabilities = M.make_client_capabilities(),
+  })
+end
+
 return M

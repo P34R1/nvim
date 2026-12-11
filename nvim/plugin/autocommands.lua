@@ -63,7 +63,9 @@ vim.api.nvim_create_autocmd('LspAttach', {
     local client = vim.lsp.get_client_by_id(ev.data.client_id)
 
     -- Attach plugins
-    require('nvim-navic').attach(client, bufnr)
+    if client and client.server_capabilities.documentSymbolProvider then
+      require('nvim-navic').attach(client, bufnr)
+    end
 
     vim.cmd.setlocal('signcolumn=yes')
     vim.bo[bufnr].bufhidden = 'hide'
@@ -146,3 +148,12 @@ vim.api.nvim_create_autocmd('LspAttach', {
 --     end
 --   end,
 -- })
+
+local biome_group = api.nvim_create_augroup('BiomeLsp', { clear = true })
+api.nvim_create_autocmd('FileType', {
+  group = biome_group,
+  pattern = { 'javascript', 'css', 'html', 'json', 'jsonc' },
+  callback = function(ev)
+    require('user.lsp').setup_biome(ev.buf)
+  end,
+})
