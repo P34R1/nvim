@@ -149,11 +149,18 @@ vim.api.nvim_create_autocmd('LspAttach', {
 --   end,
 -- })
 
-local biome_group = api.nvim_create_augroup('BiomeLsp', { clear = true })
 api.nvim_create_autocmd('FileType', {
-  group = biome_group,
+  group = api.nvim_create_augroup('BiomeLsp', { clear = true }),
   pattern = { 'javascript', 'css', 'html', 'json', 'jsonc' },
   callback = function(ev)
     require('user.lsp').setup_biome(ev.buf)
+  end,
+})
+
+api.nvim_create_autocmd('FileType', {
+  group = api.nvim_create_augroup('EmmetLsp', { clear = true }),
+  pattern = { 'javascript', 'css', 'html' },
+  callback = function(ev)
+    require('user.lsp').setup_emmet(ev.buf)
   end,
 })
