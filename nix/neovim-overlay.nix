@@ -71,6 +71,8 @@ with final.pkgs.lib; let
     nvim-ts-autotag # auto close and auto rename html/jsx tags | https://github.com/windwp/nvim-ts-autotag
     nvim-treesitter-textobjects # https://github.com/nvim-treesitter/nvim-treesitter-textobjects/
     nvim-ts-context-commentstring # https://github.com/joosepalviste/nvim-ts-context-commentstring/
+    copilot-lua # https://github.com/zbirenbaum/copilot.lua
+    CopilotChat-nvim # https://github.com/CopilotC-Nvim/CopilotChat.nvim
     # ^ navigation/editing enhancement plugins
     # Useful utilities
     nvim-unception # Prevent nested neovim sessions | nvim-unception
@@ -91,6 +93,8 @@ with final.pkgs.lib; let
     # language servers, etc.
     lua-language-server
     nil # nix LSP
+    nodejs
+    curl
   ];
 in {
   # This is the neovim derivation
