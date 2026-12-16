@@ -8,3 +8,4 @@ vim.g.did_load_plugins_plugin = true
 
 require('nvim-surround').setup()
 require('nvim-ts-autotag').setup({})
+require('gitsigns').setup()
