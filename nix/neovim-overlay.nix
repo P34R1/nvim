@@ -69,8 +69,6 @@ with final.pkgs.lib; let
     rustaceanvim # https://github.com/mrcjkb/rustaceanvim/
 
     # navigation/editing enhancement plugins
-    vim-unimpaired # predefined ] and [ navigation keymaps | https://github.com/tpope/vim-unimpaired/
-    nvim-surround # https://github.com/kylechui/nvim-surround/
     undotree # https://github.com/mbbill/undotree/
     mini-nvim # https://github.com/nvim-mini/mini.nvim/
     snipe-nvim # https://github.com/leath-dub/snipe.nvim/
@@ -86,7 +84,6 @@ with final.pkgs.lib; let
     # libraries that other plugins depend on
     sqlite-lua
     plenary-nvim
-    nvim-web-devicons
     vim-repeat
 
     # bleeding-edge plugins from flake inputs
