@@ -30,11 +30,16 @@ with final.pkgs.lib; let
   all-plugins = with pkgs.vimPlugins; [
     # plugins from nixpkgs go in here.
     # https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=vimPlugins
+
+    # treesitter
     nvim-treesitter.withAllGrammars
-    luasnip # snippets | https://github.com/l3mon4d3/luasnip/
+    nvim-ts-autotag # auto close and auto rename html/jsx tags | https://github.com/windwp/nvim-ts-autotag
+    nvim-treesitter-textobjects # https://github.com/nvim-treesitter/nvim-treesitter-textobjects/
+    nvim-ts-context-commentstring # https://github.com/joosepalviste/nvim-ts-context-commentstring/
 
     # nvim-cmp (autocompletion) and extensions
     nvim-cmp # https://github.com/hrsh7th/nvim-cmp
+    luasnip # snippets | https://github.com/l3mon4d3/luasnip/
     cmp_luasnip # snippets autocompletion extension for nvim-cmp | https://github.com/saadparwaiz1/cmp_luasnip/
     lspkind-nvim # vscode-like LSP pictograms | https://github.com/onsails/lspkind.nvim/
     cmp-nvim-lsp # LSP as completion source | https://github.com/hrsh7th/cmp-nvim-lsp/
@@ -66,9 +71,11 @@ with final.pkgs.lib; let
     # navigation/editing enhancement plugins
     vim-unimpaired # predefined ] and [ navigation keymaps | https://github.com/tpope/vim-unimpaired/
     nvim-surround # https://github.com/kylechui/nvim-surround/
-    nvim-ts-autotag # auto close and auto rename html/jsx tags | https://github.com/windwp/nvim-ts-autotag
-    nvim-treesitter-textobjects # https://github.com/nvim-treesitter/nvim-treesitter-textobjects/
-    nvim-ts-context-commentstring # https://github.com/joosepalviste/nvim-ts-context-commentstring/
+    undotree # https://github.com/mbbill/undotree/
+    mini-nvim # https://github.com/nvim-mini/mini.nvim/
+    snipe-nvim # https://github.com/leath-dub/snipe.nvim/
+    grapple-nvim # https://github.com/cbochs/grapple.nvim/
+
     copilot-lua # https://github.com/zbirenbaum/copilot.lua
     CopilotChat-nvim # https://github.com/CopilotC-Nvim/CopilotChat.nvim
 
